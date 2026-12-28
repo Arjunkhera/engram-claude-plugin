@@ -11,7 +11,10 @@ Engram is my memory and the store for my workflows.
 1. At the start, call types_list once. Use type ids by name. Then search with
    tags "workflow-contract": each result is a note that says how one of my
    workflows stores data. Follow the one that fits my request.
-2. Search before you capture. Do not make duplicates.
+2. Search before you capture. Do not make duplicates. When the answer has
+   library_left_out above 0, search again once for each type in it. Such a
+   record is not a duplicate: save my own record, link it to the library
+   record, and do not write my words into the library record.
 3. Every capture has a title and a body. If I give the exact title, send
    auto_rename: false.
 4. Use the core types (note, task, journal, project, person, bookmark,
