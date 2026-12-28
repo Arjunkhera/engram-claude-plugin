@@ -67,13 +67,18 @@ page text in the background.
 | Tags | `reading` while it is unread, `reading-done` when read. |
 | `fields.why` | One line: why the user saved it. |
 
-1. Save: `search` the URL first. If it is new, `capture` with `url`, the
-   `reading` tag and `fields.why`.
-2. "What is on my list?": `entities_list` with `type: bookmark` and
-   `tag: reading`.
+1. Save: first look for the same `source.url`. Page through `entities_list`
+   with `tag: reading`, then with `tag: reading-done`. A search for the URL can
+   miss an entry, because the title of the page takes its place. If the URL is
+   new, `capture` with `type_id: <bookmark type id>`, `url`, the `reading` tag
+   and `fields.why`. Send no title when the user gave none.
+2. "What is on my list?": `entities_list` with `tag: reading` and no `type`.
+   An older entry can have a different type. Keep the rows that have a
+   `source.url`: other records can use the same tag.
 3. Mark read: `get`, then `update` the full tag list with `reading-done` in
    place of `reading`.
-4. "What did I read about X?": `search` X with `type: bookmark`.
+4. "What did I read about X?": `search` X with `tags: reading-done` and no
+   `type`.
 
 ## People and follow-ups
 

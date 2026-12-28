@@ -49,15 +49,19 @@ Assume a user token, and follow the rules above.
 ## 3. The rules for clean data
 
 1. **Search before you capture.** Call `search` with a short query first. If a
-   match exists, change it or link to it. Do not make a duplicate.
+   match exists, change it or link to it. Do not make a duplicate. When the
+   answer has `library_left_out` above 0, search again once for each `type` in
+   it. Such a record is not a duplicate: save the user's own record, and link it
+   to the library record. Do not write the user's words into a library record.
 2. **A capture needs content.** Send a `title` and a `body`. Tags alone are
    refused.
 3. **Keep a title that the user gave.** Send `auto_rename: false` when the user
-   said the exact title. Without it, a model rewrites the title.
+   said the exact title. Without it, a model rewrites the title of a capture
+   that names no type.
 4. **Use the core types.** `note`, `task`, `journal`, `project`, `person`,
-   `bookmark`, `document`, `event`, `template`. The MCP tools cannot make a new
-   type. Put domain data in `fields` on a core type, and mark the domain with a
-   tag.
+   `bookmark`, `document`, `event`, `template`. Put domain data in `fields` on a
+   core type, and mark the domain with a tag. Use `type_create` only when no
+   type fits a kind of record that the user will keep many of.
 5. **One tag prefix per workflow.** Lowercase words with hyphens, for example
    `reading`, `reading-done`, `area-home`. Write the tag list in the workflow
    contract.
@@ -95,7 +99,7 @@ Tool details and traps: [references/tools.md](references/tools.md).
 | The user says | Do this |
 |---|---|
 | "Remember that ..." / "save this" | `search` for a match. If none, `capture` a `note` with a title and the user's words in the body. |
-| A link: "save this article" | `capture` with `url`. Engram fetches the text in the background. Add the `reading` tag. |
+| A link: "save this article" | Follow the reading list recipe in [references/recipes.md](references/recipes.md#reading-list). Engram fetches the text in the background. |
 | "What do I know about X?" | `search` X, `get` the top results, `traverse` from the best one. Answer with ids. |
 | "Where are we with project X?" | Find the `project`, then call `rundown` on its id. Tag a decision note `decision` so `rundown` lists it. |
 | "Show my journal for last week" | `journeys_issue` with the period in the user's words. Give the link and the two dates it returns. The dates are India time (IST) days. |
